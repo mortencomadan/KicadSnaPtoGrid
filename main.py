@@ -3,9 +3,11 @@ from kipy.geometry import Vector2, Angle
 from kipy import board_types
 from kipy.util import units
 
+
 board = KiCad().get_board()
-footprints = board.get_footprints()
+footprints = board.get_selection(types=[1])
 for footprint in footprints:
+    
     x = (units.to_mm((footprint.position.x)))
     y = (units.to_mm((footprint.position.y)))
 
